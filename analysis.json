@@ -1,0 +1,739 @@
+{
+  "generated_at": "2026-03-14T05:55:09.252775+00:00",
+  "model": "claude-sonnet-4-5 (SDK)",
+  "mode": "claude-sdk",
+  "proposals": {
+    "0xf0630034b91b5b10897e758d8219f79dd45dae34e2915794d2a0cdb23703f4f4": {
+      "rationale": "This is a straightforward treasury reimbursement proposal following a verified security incident on Votemarket (March 12, 2026) that caused ~$176k in user losses. The proposal is framed as ex gratia support, preserving legal clarity for the DAO while demonstrating accountability. Current vote distribution (14.7M FOR, 0 AGAINST) shows overwhelming community support, though the 50% veSDT threshold (17M votes) has not yet been reached.",
+      "recommendation": "FOR",
+      "confidence": 88,
+      "impact": "Bullish",
+      "impact_reason": "Reimbursing affected users protects Votemarket depositor trust and liquidity mining continuity, reducing protocol churn risk post-incident",
+      "risks": [
+        "Treasury depletion risk if incident reimbursements become precedent for future exploits",
+        "Threshold not yet met — proposal may fail if veSDT holders remain passive despite strong existing support"
+      ],
+      "community_sentiment": "Community strongly supports reimbursement with zero opposition; the ex gratia framing and clear incident documentation have built consensus quickly, though voter turnout remains the primary execution risk."
+    },
+    "0x075cba3d9eef1c71b835108970a954b842c54e0be022f0dfa92b58d2f0f9ff06": {
+      "rationale": "This proposal adds a gauge for the iREET/pmUSD pool on Mainnet (RAAC protocol), which is an official Curve gauge with zero initial weight. The vote shows overwhelming support with 15.1M CVX voting yes and zero opposition, far exceeding the 6.68M CVX quorum. Adding gauges for new pools expands Curve's ecosystem but introduces exposure to unfamiliar or newer protocol assets.",
+      "recommendation": "FOR",
+      "confidence": 82,
+      "impact": "Neutral",
+      "impact_reason": "Routine gauge addition with no initial weight; ecosystem expansion with minimal immediate effect on CVX/CRV emissions until liquidity and bribe incentives develop",
+      "risks": [
+        "RAAC protocol smart contract risk — iREET and pmUSD are relatively unknown assets with limited track record",
+        "Low liquidity risk if the pool fails to attract TVL, wasting gauge slot and diluting emissions"
+      ],
+      "community_sentiment": "Strong community consensus with 100% yes votes and 2.27x quorum coverage, indicating broad support for onboarding RAAC protocol to Curve's gauge system with no visible opposition."
+    },
+    "curve-ownership-1361": {
+      "rationale": "This proposal seeks to add a Curve gauge for the iREET/pmUSD pool on Mainnet, part of the RAAC (Real Asset Automated Curve) ecosystem. Gauge addition proposals are routine but expand CRV emissions to new pools, requiring assessment of the underlying assets' legitimacy and liquidity depth. With only 7 voters and 416.8 veCRV FOR (zero against), this appears to be a niche proposal with minimal community engagement.",
+      "recommendation": "ABSTAIN",
+      "confidence": 55,
+      "impact": "Neutral",
+      "impact_reason": "Small gauge addition with negligible CRV emission impact; pool involves relatively obscure RWA-adjacent assets with unproven liquidity and limited community scrutiny",
+      "risks": [
+        "Low voter participation (7 voters, 416 veCRV) suggests minimal due diligence by the broader community",
+        "iREET and pmUSD are low-visibility assets — smart contract and depeg risk for the underlying RWA tokens not well-established",
+        "Gauge could attract mercenary liquidity with thin real depth, wasting CRV emissions"
+      ],
+      "community_sentiment": "Effectively no opposition but also near-zero engagement, suggesting the broader veCRV community is indifferent or unaware rather than actively supportive."
+    },
+    "0xc8d0af2df027384d8cb46fe218852aa99505e5d422e7e32e1796e62a530363c0": {
+      "rationale": "This is a routine FXN gauge weight allocation vote for the week of March 12, 2026. Vote distribution is heavily concentrated in fxUSD Staking Pool (46.1%), reUSD+fxUSD (26.9%), and FXN+cvxFXN (11.2%), reflecting the community's priority on core fxUSD liquidity and the growing reUSD integration. The strong conviction in fxUSD Staking Pool suggests sustained demand for yield on fxUSD holdings.",
+      "recommendation": "FOR",
+      "confidence": 80,
+      "impact": "Neutral",
+      "impact_reason": "Routine weekly gauge reallocation with no structural changes; emissions flow to established pools maintaining existing liquidity incentive patterns",
+      "risks": [
+        "High concentration in fxUSD Staking Pool (46%) creates single-point dependency on fxUSD peg stability",
+        "reUSD+fxUSD receiving 27% of votes despite being a newer pool introduces smart contract and depeg risk from less battle-tested collateral"
+      ],
+      "community_sentiment": "Community appears aligned with fxUSD ecosystem deepening and reUSD adoption, with negligible dissent given most votes are concentrated in a few key pools and many gauges received zero votes."
+    },
+    "0x5940f9cb281bb890cbcd2902fb3dc76db27da794b112b057d758b281887dec3c": {
+      "rationale": "Standard weekly Convex gauge weight vote directing CRV emissions to Curve pools for the week of Mar 12, 2026. Vote distribution shows heavy concentration in cDAI+cUSDC (7.39M votes, ~44% of total) which is unusual for a legacy Compound pool, alongside significant support for pmUSD+crvUSD (1.81M), FRAX+USDe (1.38M), and WETH+CVX (1.1M), strongly suggesting active bribe market activity via Votium/Llama Airforce. Routine operational governance with no protocol risk — abstaining or opposing would simply leave emissions unallocated.",
+      "recommendation": "FOR",
+      "confidence": 88,
+      "impact": "Neutral",
+      "impact_reason": "Weekly gauge rebalancing is routine; emission allocation shifts liquidity incentives but does not alter protocol fundamentals — dominant cDAI+cUSDC weight may temporarily boost a low-TVL legacy pool at the expense of newer productive pools",
+      "risks": [
+        "Extreme vote concentration in legacy cDAI+cUSDC pool (~44%) likely driven by bribes, misaligning emissions with actual liquidity demand",
+        "reUSD pools receiving coordinated identical scores (~873k each) suggests single-entity bloc voting for a relatively unproven stablecoin",
+        "bribe-driven gauge markets reduce organic signal quality and may distort long-term CRV emission efficiency"
+      ],
+      "community_sentiment": "Community largely treats weekly gauge votes as routine bribe-market operations; the disproportionate cDAI+cUSDC allocation may draw mild criticism from yield optimizers who prefer emissions directed at higher-TVL or newer ecosystem pools like crvUSD pairs."
+    },
+    "0x51b26817d10a5c83dfd24cef467f19dee2f7dff49e0be1e50525198a103c88ce": {
+      "rationale": "This proposal adds a Curve gauge for the tGBP-frxUSD pool on Polygon, enabling CRV emissions to incentivize liquidity. The vote is passing overwhelmingly with 13.26M CVX for and zero against, well above the 6.78M quorum. Adding GBP-pegged stablecoin liquidity diversifies Curve's stablecoin offerings into fiat-backed assets.",
+      "recommendation": "FOR",
+      "confidence": 85,
+      "impact": "Neutral",
+      "impact_reason": "Standard gauge addition with modest incremental impact on CRV emissions distribution; GBP stablecoin pools are niche but add diversity without significant TVL expectations",
+      "risks": [
+        "tGBP peg stability risk — GBP-pegged synthetic assets carry depeg risk relative to USD-denominated pools",
+        "Polygon bridge/chain risk adds smart contract exposure beyond Ethereum mainnet"
+      ],
+      "community_sentiment": "Strong community support with unanimous yes votes and near-double the quorum threshold, indicating routine approval of gauge expansions for stablecoin diversification."
+    },
+    "curve-ownership-1360": {
+      "rationale": "Standard gauge addition proposal for a tGBP-frxUSD pool on Polygon, pairing a tokenized GBP stablecoin with Frax's USD stablecoin. Such cross-currency stablecoin pools serve niche FX use cases but typically attract limited CRV emissions due to low gauge weight votes. Unanimous early support with only 5 voters and minimal veCRV (~372 out of billions) suggests low community engagement rather than strong conviction.",
+      "recommendation": "FOR",
+      "confidence": 62,
+      "impact": "Neutral",
+      "impact_reason": "Niche GBP/USD pool on Polygon unlikely to attract significant liquidity or materially affect CRV emissions distribution; gauge weight will be minimal",
+      "risks": [
+        "tGBP adoption risk — tokenized GBP stablecoins have historically thin liquidity and limited DeFi integration",
+        "Low TVL risk on Polygon — cross-currency stable pools rarely attract deep liquidity outside of mainnet",
+        "CRV emissions dilution — adds another gauge competing for emissions with minimal ecosystem benefit"
+      ],
+      "community_sentiment": "Minimal community interest reflected in just 5 voters; no opposition suggests non-controversial but also low-priority addition that most veCRV holders are likely to ignore at gauge weight voting stage."
+    },
+    "0x24a49716373e1db6196acbbb1c67a9617522d43ec63ca0da6ee1805fda2bcd14": {
+      "rationale": "This proposal deprecates the sDOLA-long2 lending market on Curve by setting its rate shift parameter to 30%, making borrowing economically unattractive and effectively sunsetting the market. The action is a standard protocol maintenance measure to clean up underutilized or redundant markets. The unanimous vote (7.29M CVX, no opposition) and quorum exceeded at 6.72M CVX signals strong community alignment.",
+      "recommendation": "FOR",
+      "confidence": 88,
+      "impact": "Neutral",
+      "impact_reason": "Deprecating a niche lending market (sDOLA-long2) has minimal systemic impact on Convex or Curve TVL; routine housekeeping that reduces protocol surface area and complexity.",
+      "risks": [
+        "Existing borrowers in sDOLA-long2 market face higher rates and must migrate positions, creating short-term friction",
+        "If sDOLA demand resurges, the market would need a new governance vote to reactivate — adds latency"
+      ],
+      "community_sentiment": "Community fully endorsed the deprecation with zero opposition votes, reflecting consensus that sDOLA-long2 served its purpose and sunsetting it is prudent risk management."
+    },
+    "curve-ownership-1359": {
+      "rationale": "Setting the rate shift to 30% on sDOLA-long2 effectively prices the market out of use by making borrowing prohibitively expensive, which is a standard deprecation mechanism on Curve's lending markets. The proposal has overwhelming support (538M FOR, 0 AGAINST) with zero opposition, indicating clear consensus among large veCRV holders. Deprecating underutilized or risky markets is routine governance hygiene that reduces protocol risk exposure.",
+      "recommendation": "FOR",
+      "confidence": 88,
+      "impact": "Neutral",
+      "impact_reason": "Deprecating a niche lending market (sDOLA-long2) has minimal systemic impact on Curve; it cleans up the protocol without affecting core liquidity pools or revenue.",
+      "risks": [
+        "Existing borrowers in sDOLA-long2 will face sharply higher rates and may need to unwind positions urgently",
+        "If sDOLA liquidity is thin, forced unwinding could cause minor slippage or bad debt if not managed carefully"
+      ],
+      "community_sentiment": "Community is effectively unanimous in support — 9 voters, 538M veCRV FOR and zero against — signaling this is uncontroversial governance maintenance with no meaningful opposition."
+    },
+    "0xbb1361395cec4a70514aadf71e2611c63af82605be55781418cced23cd104ef1": {
+      "rationale": "This proposal passed overwhelmingly with 7.94M CVX voting yes vs 30K no (99.6% approval), well above the 6.71M quorum. It ramps crvUSD/sreUSD borrow limits 2x and adjusts operator permissions, expanding Resupply's lending capacity on Convex infrastructure. The strong consensus and technical nature of the change indicate routine protocol growth mechanics.",
+      "recommendation": "FOR",
+      "confidence": 92,
+      "impact": "Bullish",
+      "impact_reason": "Doubling borrow limits increases capital efficiency and TVL potential for Resupply's crvUSD/sreUSD markets, deepening Convex-Curve ecosystem integration",
+      "risks": [
+        "Increased borrow limits raise protocol exposure if sreUSD or crvUSD depegs under stress",
+        "Operator permission changes could introduce attack surface if target contract is misconfigured"
+      ],
+      "community_sentiment": "Near-unanimous community support (99.6% yes) signals strong conviction in Resupply's growth trajectory and trust in the operator permission change; minimal opposition."
+    },
+    "0x5cdcda0e9c0bd81be6329f58a52d534f25a7739c98a0dccd4bf2e4215c4b6400": {
+      "rationale": "This proposal onboards GHO as a crvUSD PegKeeper with a 3M debt ceiling, integrating Aave's stablecoin into Curve's monetary policy infrastructure. The vote passed overwhelmingly (7.23M CVX yes, 0 no) well above the 6.57M quorum, indicating strong community consensus. PegKeeper integration expands crvUSD's peg stability mechanisms and deepens Curve-Aave ecosystem ties.",
+      "recommendation": "FOR",
+      "confidence": 88,
+      "impact": "Bullish",
+      "impact_reason": "Adds GHO liquidity depth to crvUSD peg stability, increases protocol utility and cross-protocol integration with Aave ecosystem",
+      "risks": [
+        "GHO depeg risk could stress crvUSD monetary policy if PegKeeper is called upon heavily",
+        "3M debt ceiling is relatively small but sets precedent for further expansion; governance must monitor utilization"
+      ],
+      "community_sentiment": "Overwhelming support with zero opposition votes suggests strong community alignment on expanding crvUSD PegKeeper integrations to include major DeFi stablecoins."
+    },
+    "curve-ownership-1358": {
+      "rationale": "This proposal onboards Aave's GHO stablecoin as a crvUSD PegKeeper with a conservative 3M debt ceiling, integrating it into monetary policy and aggregated price feed. The unanimous vote (418.9M FOR, 0 AGAINST) with 8 voters signals strong governance alignment. PegKeeper integration expands crvUSD's peg stability mechanism while providing GHO deeper DeFi liquidity.",
+      "recommendation": "FOR",
+      "confidence": 90,
+      "impact": "Bullish",
+      "impact_reason": "Expands crvUSD peg stability toolkit and deepens Curve-Aave ecosystem integration; conservative debt ceiling limits downside risk",
+      "risks": [
+        "GHO depeg risk could stress crvUSD monetary policy if PegKeeper absorbs bad debt",
+        "Low voter count (8) raises concerns about governance participation and potential whale concentration"
+      ],
+      "community_sentiment": "Strongly supportive — unanimous vote with zero opposition suggests broad consensus among active governance participants, likely viewed as a positive cross-protocol integration."
+    },
+    "0x9a9ac6a71203f855a2a03b09eae9b1a39440191d70bd40e5047c512e2ba31738": {
+      "rationale": "This proposal adds a gauge for a KRWQ/frxUSD FXswap (twocrypto-NG) pool on Ethereum, expanding Curve's stablecoin ecosystem with a Korean Won-pegged asset paired with Frax's frxUSD. The vote passed overwhelmingly with 11.9M CVX in favor and zero opposition, well above the 6.56M quorum. Adding FX stablecoin gauges is routine governance that broadens Curve's liquidity base without significant protocol risk.",
+      "recommendation": "FOR",
+      "confidence": 90,
+      "impact": "Neutral",
+      "impact_reason": "Routine gauge addition for a niche FX pair; unlikely to materially shift CRV emissions or TVL in the short term",
+      "risks": [
+        "KRWQ peg stability depends on issuer solvency and KRW forex liquidity",
+        "Low initial liquidity may result in poor price efficiency and susceptibility to manipulation"
+      ],
+      "community_sentiment": "Strong consensus in favor with no dissent; community views FX stablecoin gauge additions as positive ecosystem diversification with minimal risk."
+    },
+    "curve-ownership-1357": {
+      "rationale": "This proposal adds a CRV liquidity gauge for a KRWQ/frxUSD twocrypto-NG pool on FXswap, enabling CRV emissions to incentivize liquidity for a Korean Won-pegged stablecoin paired with Frax's frxUSD. The unanimous passage (514M FOR, 0 AGAINST) with 8 voters suggests coordinated whale support, typical for routine gauge additions. FXswap focuses on forex-style stablecoin pairs, expanding Curve's reach into Asian currency markets.",
+      "recommendation": "FOR",
+      "confidence": 80,
+      "impact": "Bullish",
+      "impact_reason": "Expands Curve's gauge ecosystem into KRW forex pairs, attracting new liquidity and potentially onboarding Asian market participants; frxUSD integration strengthens Frax-Curve alignment.",
+      "risks": [
+        "KRWQ is a niche asset with limited market depth — gauge emissions may attract mercenary liquidity that exits quickly",
+        "Low voter count (8) suggests limited community scrutiny; proposal may lack broad due diligence on KRWQ issuer and peg mechanism",
+        "FXswap platform risk — if the underlying protocol has smart contract vulnerabilities, Curve gauge emissions could be misused"
+      ],
+      "community_sentiment": "Community appears broadly supportive given the unanimous vote, though the minimal participation (8 voters) reflects routine rubber-stamping rather than engaged deliberation on a novel forex pair."
+    },
+    "0x67e9db6dc7e3a9030cc10519a990a9408c961b83389dc9393f99729034c8b62d": {
+      "rationale": "This proposal adds a Curve gauge for the frxUSD/BRZ pool on Polygon, enabling CVX/CRV emissions to flow to this cross-border stablecoin pair. The vote passed decisively with 10.7M CVX in favor and zero opposition, well above the 6.74M quorum. The gauge is officially verified by Curve, which reduces deployment risk.",
+      "recommendation": "FOR",
+      "confidence": 88,
+      "impact": "Bullish",
+      "impact_reason": "Expands Curve/Convex ecosystem to Latin American stablecoin liquidity (BRZ = Brazilian Real), attracting new TVL and user base with zero community opposition",
+      "risks": [
+        "Polygon bridge/cross-chain gauge complexity adds smart contract surface area",
+        "BRZ is a regional stablecoin with lower liquidity depth and potential regulatory exposure in Brazil"
+      ],
+      "community_sentiment": "Strong consensus — unanimous yes vote with no dissent suggests broad community support for expanding into LatAm stablecoin markets via the frxUSD/BRZ pair."
+    },
+    "curve-ownership-1356": {
+      "rationale": "This proposal adds a CRV emission gauge for a frxUSD/BRZ liquidity pool on Polygon, expanding Curve's stablecoin reach into Brazilian Real markets. The unanimous vote (451M FOR, 0 AGAINST) and successful execution indicate strong protocol alignment. Adding gauges for emerging market stablecoin pairs supports Curve's strategy of deepening liquidity across diverse fiat-pegged assets.",
+      "recommendation": "FOR",
+      "confidence": 85,
+      "impact": "Bullish",
+      "impact_reason": "Expands Curve's footprint into LatAm markets via BRZ exposure and strengthens frxUSD utility on Polygon",
+      "risks": [
+        "BRZ is a centralized, regulated stablecoin subject to Brazilian regulatory risk",
+        "Polygon liquidity may remain thin without sustained incentives, leading to low gauge utilization and wasted CRV emissions"
+      ],
+      "community_sentiment": "Strong consensus — near-unanimous approval with zero opposition suggests this was considered uncontroversial by veCRV holders, likely viewed as routine gauge expansion with low risk."
+    },
+    "0x48e56786fd4ab27c5b089b45be1e914d4a3a0f9d067ac51eff0b26a882e49bde": {
+      "rationale": "This proposal addresses a genuine governance hygiene issue by preventing 'zombie' proposals from being pushed on-chain long after community sentiment may have shifted. The 90-day statute of limitations is a reasonable, well-scoped rule that aligns with practices at other DAOs and reduces governance clutter without imposing heavy process overhead. The overwhelming vote (5.75M For vs ~2K Against+Abstain) confirms strong community alignment.",
+      "recommendation": "FOR",
+      "confidence": 92,
+      "impact": "Bullish",
+      "impact_reason": "Reduces governance attack surface and ensures on-chain votes reflect current community will, improving protocol legitimacy",
+      "risks": [
+        "Complex or slow-moving proposals may struggle to meet the 90-day window, potentially requiring repeated Temperature Checks",
+        "Does not address underlying issue of low delegate engagement needed to actually push proposals on-chain"
+      ],
+      "community_sentiment": "Near-unanimous support — delegates and token holders see this as an obvious governance hygiene improvement with minimal downside."
+    },
+    "0xed3e7c5eb5d7a2226b60e45f59597f9ec75733529da4874ad9d653898b3c1bb3": {
+      "rationale": "This proposal provides a practical exit option for lockers trapped in a deprecated vault that has generated 0% returns since August 2025, long after the FRAX→frxUSD transition rendered it obsolete. The 4% fee is a reasonable economic condition for early exit, balancing fairness to remaining participants with urgency for those locked in a dead-end route. Unanimous community support (12.9M CVX, 0 against) confirms strong consensus.",
+      "recommendation": "FOR",
+      "confidence": 95,
+      "impact": "Bullish",
+      "impact_reason": "Resolves capital inefficiency for locked users in a deprecated vault, improving user trust in Convex's governance responsiveness",
+      "risks": [
+        "Fee revenue to Frax treasury rather than CVX holders may be seen as value leakage",
+        "Sets precedent for early exit mechanisms in future legacy vault situations"
+      ],
+      "community_sentiment": "Overwhelming support with zero opposition — community views this as a straightforward user protection measure for an already-deprecated vault with no returns."
+    },
+    "0xf2975c09e3ab23fd82b0b131267470bfb2ba4938e19ff75e700bd669422c9d5f": {
+      "rationale": "This proposal increases the crvUSD flashloan cap 10x from 3M to 30M, improving capital efficiency for arbitrageurs, liquidators, and DeFi integrations. The calldata decodes to setting a cap of exactly 30,000,000 * 1e18 on what is likely the crvUSD FlashLender contract (0x26de78...). Flashloans are atomic and self-repaying within a single transaction, which inherently limits systemic risk.",
+      "recommendation": "FOR",
+      "confidence": 88,
+      "impact": "Bullish",
+      "impact_reason": "Greater flashloan capacity increases crvUSD utility and composability across DeFi, supporting peg stability through better arbitrage and liquidation efficiency",
+      "risks": [
+        "10x capacity increase amplifies potential damage if a reentrancy or logic vulnerability exists in the FlashLender or crvUSD system",
+        "Target contract 0xb7400D2... is labeled 'Unknown' on Etherscan — unverified contract warrants scrutiny",
+        "Larger flashloan pools can facilitate more impactful price manipulation attacks on integrated protocols"
+      ],
+      "community_sentiment": "Near-unanimous support (6.68M CVX yes, 0 no) well above quorum suggests the Convex community views this as a low-risk, high-utility upgrade aligned with crvUSD growth objectives."
+    },
+    "curve-ownership-1355": {
+      "rationale": "Increasing the crvUSD flashloan cap from 3M to 30M (10x) expands liquidity utility for arbitrageurs and liquidators, improving market efficiency around crvUSD. The near-unanimous vote (539M FOR vs 0.3 AGAINST) with zero opposition reflects strong community consensus. Flashloan cap increases carry minimal protocol risk as flashloans are atomic and self-repaying within a single transaction.",
+      "recommendation": "FOR",
+      "confidence": 95,
+      "impact": "Bullish",
+      "impact_reason": "Larger flashloan capacity improves crvUSD arbitrage efficiency and liquidation speed, strengthening the peg and increasing protocol utility",
+      "risks": [
+        "Larger flashloan amounts could amplify oracle manipulation attempts in edge-case attack vectors",
+        "10x increase may expose unforeseen smart contract edge cases under high-volume atomic transactions"
+      ],
+      "community_sentiment": "Overwhelming community support with virtually no opposition, indicating broad consensus that the current 3M cap is a bottleneck and the 10x increase is a safe, beneficial upgrade."
+    },
+    "0x9e645b24e0611f73caa93ad67c049959c14a3d41ebe52353a62849a9a1829bb9": {
+      "rationale": "Routine weekly FXN gauge weight vote on Convex, allocating emissions across f(x) Protocol liquidity pools. Vote distribution is heavily concentrated in native FXN liquidity pairs (FXN+cvxFXN at 30.9%, ETH+FXN at 17.6%), with meaningful allocations to newer stable pools (msUSD+fxUSD, USDnr+fxUSD, fxSAVE+scrvUSD). This reflects typical veToken incentive dynamics where protocol-aligned voters prioritize deep FXN liquidity over broader fxUSD stable integrations.",
+      "recommendation": "FOR",
+      "confidence": 82,
+      "impact": "Neutral",
+      "impact_reason": "Standard weekly gauge rebalancing with no structural changes; FXN+cvxFXN dominance maintains existing liquidity concentration patterns without introducing new risk vectors.",
+      "risks": [
+        "Heavy concentration in FXN native pairs (48.5% combined) may starve fxUSD stable pool integrations of incentives, slowing adoption",
+        "Low participation in newer pools (USDN, ynUSDx, ynRWAx, fxUSD Staking Pool all at 0) signals weak community conviction in f(x) Protocol's expansion strategy"
+      ],
+      "community_sentiment": "Community broadly supportive as a routine operational vote, though the dominance of cvxFXN-aligned voters directing emissions to self-reinforcing FXN liquidity pairs over stable integrations may draw quiet criticism from fxUSD ecosystem partners seeking more diversified gauge weight."
+    },
+    "0x33bdb84f243684a861fe096bbe42f04cff3a57af9cd776df05316d70e265bad2": {
+      "rationale": "This is a routine weekly Convex Finance gauge weight vote covering the week of Feb 26, 2026. Gauge weight votes are standard governance participation that direct CRV/CVX emissions to liquidity pools. The vote is closed with ~44.8M total votes cast across hundreds of gauges.",
+      "recommendation": "FOR",
+      "confidence": 85,
+      "impact": "Neutral",
+      "impact_reason": "Routine emission allocation with no protocol-level risk; pmUSD+crvUSD captured ~15.7% of total votes (7.05M), suggesting coordinated incentive buying, while core ecosystem pools (CRV+cvxCRV, FRAX+USDe, WETH+CVX) received substantial organic support",
+      "risks": [
+        "High concentration of votes in pmUSD+crvUSD pool (~15.7% of total) may indicate mercenary capital or bribe-driven voting distorting emissions",
+        "Several newer/experimental pools (reUSD, lend-crvUSD variants) receiving significant votes could direct emissions to lower-TVL or higher-risk venues"
+      ],
+      "community_sentiment": "Community likely views this as routine governance participation; the pmUSD dominance may attract scrutiny from CVX holders concerned about emissions quality, while DOLA, alETH, and frxUSD ecosystem participants appear well-organized in their voting blocs."
+    },
+    "0xde05d679afb88bd727b606c6397bbc311a0b798651535da843b60b6c880cf1c4": {
+      "rationale": "Standard gauge addition for two new stableswap-NG pools (USG/USDC and USG/frxUSD) on Ethereum mainnet. Both gauges are officially verified by Curve. The proposal passed overwhelmingly with 7.14M CVX voting yes and zero opposition, well above the 6.77M quorum threshold.",
+      "recommendation": "FOR",
+      "confidence": 90,
+      "impact": "Neutral",
+      "impact_reason": "Routine gauge additions expand liquidity mining options but have minimal direct protocol impact; USG integration adds modest ecosystem diversification.",
+      "risks": [
+        "USG is a lesser-known stablecoin — reduced liquidity or depeg risk in the new pools",
+        "Zero 'no' votes may indicate low engagement rather than genuine consensus"
+      ],
+      "community_sentiment": "Strong community approval with no opposition; near-unanimous passage suggests routine acceptance of gauge expansions for new stablecoin pairs."
+    },
+    "curve-ownership-1354": {
+      "rationale": "This proposal adds CRV liquidity mining gauges for two new stableswap-NG pools featuring USG, a newer stablecoin, paired with established assets USDC and frxUSD on Ethereum mainnet. Gauge additions are routine Curve governance actions that bootstrap liquidity by directing CRV emissions to new pools. The proposal passed unanimously with ~501M veCRV in favor and zero opposition.",
+      "recommendation": "FOR",
+      "confidence": 82,
+      "impact": "Bullish",
+      "impact_reason": "Expands Curve's stablecoin liquidity depth and onboards a new asset (USG) to the ecosystem, increasing protocol TVL and fee revenue potential",
+      "risks": [
+        "USG stablecoin depeg risk — new or lesser-known stablecoin counterparty could lose peg and strand liquidity",
+        "CRV emission dilution — additional gauges spread rewards thinner across existing pools, slightly reducing APR for incumbent LPs",
+        "Low voter count (9) suggests concentrated veCRV voting power, governance centralization risk"
+      ],
+      "community_sentiment": "Strong community approval — unanimous vote with zero opposition and near-501M veCRV participation signals broad consensus, though the low voter count (9) indicates this was driven by a few large veCRV holders rather than broad retail participation."
+    },
+    "0x1c4b173411d5cde26de76440c72ffe9fb041d7b8ed81db0ec520315c0b0acd32": {
+      "rationale": "SDGP-63 proposes replacing the veSDT model with vlSDT, addressing well-documented UX pain points: voting power decay, complexity of boost management, and high lock-in barriers. The migration simplifies governance participation and reduces perverse incentives like withholding reward claims to preserve boost. Near-unanimous support (8.09M FOR, zero opposition) confirms strong community alignment.",
+      "recommendation": "FOR",
+      "confidence": 92,
+      "impact": "Bullish",
+      "impact_reason": "Lower barriers to entry and simplified staking mechanics should increase governance participation and SDT demand, while fixing boost gaming that undermined protocol integrity.",
+      "risks": [
+        "Migration complexity — users must actively migrate from veSDT to vlSDT, risk of low participation or locked tokens if migration UX is poor",
+        "vlSDT model is less battle-tested than ve-model; edge cases in lock/unlock mechanics may surface post-deployment",
+        "Regulatory framing (MiCA notice) suggests EU scrutiny pressure — legal uncertainty around staking products in European jurisdictions"
+      ],
+      "community_sentiment": "Overwhelming consensus with 100% FOR votes and zero opposition; community clearly frustrated with veSDT decay mechanics and welcomes the simplification."
+    },
+    "0xbd52cd826a6f41b1296fbdc821abaae1fb15d15057e32bc0c0bd339d191b24e5": {
+      "rationale": "SDGP-64 addresses a critical situation where Yearn's veYFI phase-out has trapped sdYFI holders with illiquid positions, and Yearn is imposing unreasonable conditions (including governance transfer of Stake DAO's own contracts) to access their promised redemption facility. Allowing Stake DAO to mint sdYFI is a defensive measure to maintain operational flexibility and protect sdYFI holders from Yearn's increasingly adversarial conditions. The near-unanimous vote (4.18M FOR vs 0 AGAINST) reflects strong community alignment that Stake DAO must retain sovereignty over its own contracts.",
+      "recommendation": "FOR",
+      "confidence": 92,
+      "impact": "Bullish",
+      "impact_reason": "Preserves Stake DAO's protocol sovereignty and gives sdYFI holders optionality rather than being forced into a disadvantageous redemption at Yearn's terms",
+      "risks": [
+        "Minting sdYFI without underlying veYFI backing could dilute existing sdYFI holders if not managed carefully",
+        "Ongoing adversarial relationship with Yearn team may reduce YFI ecosystem participation and future revenue streams for Stake DAO",
+        "Regulatory or reputational risk if the sdYFI peg diverges significantly from YFI during the transition period"
+      ],
+      "community_sentiment": "Overwhelming community support (99.96% FOR) signals strong consensus that Stake DAO must defend its protocol autonomy against Yearn's encroachment, with virtually no dissent from governance participants."
+    },
+    "0x9b46cb033bd1611ef893533d5daa02848be93a067a8753282ac813a453d81b7b": {
+      "rationale": "This proposal adds CRV and YB (Yearn Boosted) as reward tokens to all PegKeeper pools on Curve via Convex's ownership DAO, enabling liquidity providers to earn additional incentives. The vote passed overwhelmingly with 16.3M CVX in favor and zero opposition, well above the 6.73M quorum. Both CRV (native Curve token) and YB are well-established tokens within the Curve ecosystem.",
+      "recommendation": "FOR",
+      "confidence": 88,
+      "impact": "Bullish",
+      "impact_reason": "Adding CRV and YB rewards to PegKeeper pools increases yield attractiveness, likely boosting TVL and liquidity depth in these stability-critical pools",
+      "risks": [
+        "Smart contract risk from adding new reward token integrations to PegKeeper pool contracts",
+        "YB token liquidity/volatility could introduce noise into reward valuations for LPs"
+      ],
+      "community_sentiment": "Strong community consensus — unanimous yes vote with 2.4x quorum coverage signals broad stakeholder alignment on incentivizing PegKeeper pool liquidity"
+    },
+    "curve-ownership-1353": {
+      "rationale": "This proposal adds CRV and YB as reward tokens to all PegKeeper pools, incentivizing liquidity provision in Curve's stablecoin stability mechanism pools. PegKeepers are critical infrastructure for crvUSD stability, and additional token incentives should deepen liquidity and improve peg maintenance. The unanimous vote (438M FOR, 0 AGAINST) from 14 voters indicates strong alignment among veCRV holders.",
+      "recommendation": "FOR",
+      "confidence": 88,
+      "impact": "Bullish",
+      "impact_reason": "Additional CRV and YB rewards to PegKeeper pools increase TVL incentives, strengthen crvUSD peg stability, and create incremental demand for both tokens through yield farming.",
+      "risks": [
+        "YB token liquidity and price volatility could attract mercenary capital that exits when rewards decrease",
+        "Increased reward emissions may dilute existing CRV yield if not offset by new TVL inflows"
+      ],
+      "community_sentiment": "Near-unanimous support with zero opposition votes suggests broad veCRV holder consensus, likely viewed as a straightforward protocol improvement that benefits the crvUSD ecosystem."
+    },
+    "0x0242a914c60945d25873d2a98c6abd9f69cb889c6616e27f3c0ab759f9e8d783": {
+      "rationale": "This proposal expands Uniswap protocol fees to eight additional L2 chains and enables fees on all remaining mainnet v3 pools via a new tier-based adapter, building on the successful UNIfication rollout that began in December. The fee revenue is routed to UNI burns, creating deflationary tokenomics. The near-unanimous vote (35.15M FOR, zero opposition) and streamlined governance process indicate strong alignment.",
+      "recommendation": "FOR",
+      "confidence": 92,
+      "impact": "Bullish",
+      "impact_reason": "Expands UNI burn mechanism to major L2s (Arbitrum, Base, OP Mainnet) significantly increasing fee capture and deflationary pressure on UNI supply",
+      "risks": [
+        "New V3OpenFeeAdapter contract introduces smart contract risk on mainnet and 8 chains simultaneously",
+        "Fee expansion on L2s could reduce competitiveness vs fee-free DEXs on those chains, potentially impacting TVL"
+      ],
+      "community_sentiment": "Overwhelming community support with zero opposition votes; governance participants view L2 fee expansion and UNI burns as a natural and healthy progression of the UNIfication framework."
+    },
+    "0xd77b5fbe6de3f8bf6100788b5c702a64c493facf35871980a756c7f0e76019ac": {
+      "rationale": "This proposal adds a gauge for the OGN/OETH pool on Curve, enabling CVX/CRV emissions to flow to this pool. OETH is Origin Protocol's ETH liquid staking derivative, and pairing it with OGN (Origin's governance token) creates a utility sink for OGN while deepening OETH liquidity. The vote passed overwhelmingly with 10.34M CVX (vs 6.80M quorum) and zero opposition.",
+      "recommendation": "FOR",
+      "confidence": 88,
+      "impact": "Bullish",
+      "impact_reason": "Adds CRV/CVX emission incentives to OGN/OETH pool, boosting OETH liquidity depth and creating buy pressure on OGN via LP incentives",
+      "risks": [
+        "OETH depeg risk could drain pool liquidity rapidly if Origin Protocol experiences issues",
+        "OGN is a relatively low-cap governance token, pairing with OETH may attract mercenary liquidity that exits quickly"
+      ],
+      "community_sentiment": "Strong consensus with 100% yes votes and 52% above quorum participation; community clearly supports expanding OETH's DeFi footprint on Curve"
+    },
+    "curve-ownership-1352": {
+      "rationale": "This proposal adds a CRV gauge for the OGN/OETH pool on Curve, enabling liquidity providers to earn CRV emissions. The overwhelming unanimous support (443M votes For, 0 Against) and successful execution indicate strong community backing. OGN (Origin Token) and OETH (Origin Ether, a yield-bearing ETH derivative) pairing benefits from Curve's stable/correlated asset AMM design.",
+      "recommendation": "FOR",
+      "confidence": 90,
+      "impact": "Bullish",
+      "impact_reason": "Gauge approval directs CRV emissions to OGN/OETH pool, incentivizing deeper liquidity for OETH and increasing TVL on Curve",
+      "risks": [
+        "OETH depeg risk could expose LPs to impermanent loss if Origin protocol faces issues",
+        "Low voter participation (11 voters) despite high vote count may indicate whale concentration"
+      ],
+      "community_sentiment": "Strong consensus with zero opposition; the DeFi community views OETH gauge additions positively as yield-bearing ETH derivatives deepen Curve's ETH ecosystem liquidity."
+    },
+    "0x8d088e0ed6a849316752189973fb2c1f86ecd1087413148040408dc015601a0c": {
+      "rationale": "This proposal configures a veCRV Operator for Resupply, a Convex-affiliated protocol. The vote passed overwhelmingly with 11.94M CVX in favor and zero opposition, well above the 6.79M quorum. This is a technical governance action enabling veCRV delegation/operation functionality.",
+      "recommendation": "FOR",
+      "confidence": 90,
+      "impact": "Bullish",
+      "impact_reason": "Expands Convex ecosystem utility by enabling veCRV operator configuration for Resupply protocol, strengthening Convex's position in Curve governance infrastructure.",
+      "risks": [
+        "Operator contract could introduce smart contract risk if not audited",
+        "Centralization risk if operator has broad veCRV control capabilities"
+      ],
+      "community_sentiment": "Strong community consensus — 100% yes with 11.94M CVX, no opposition. CVX holders broadly support expanding Resupply infrastructure."
+    },
+    "0x588f4d643e0e6acb31a83e625cf9686bb9f8d53c8f9c6a4b52217ebd60062cd4": {
+      "rationale": "Standard Curve gauge addition vote for OUSD/avUSD pool, enabling CRV emissions to incentivize liquidity. The proposal passed with overwhelming support (10.34M CVX vs 0 opposition), well exceeding the 6.77M CVX quorum. Both OUSD (Origin Protocol) and avUSD are stablecoins, making this a low-volatility pool addition consistent with Curve's core stablecoin focus.",
+      "recommendation": "FOR",
+      "confidence": 88,
+      "impact": "Neutral",
+      "impact_reason": "Routine gauge addition for a stablecoin pool; expands Curve ecosystem but minimal systemic impact on CVX/CRV tokenomics",
+      "risks": [
+        "avUSD is a newer/less-established stablecoin with potential depeg risk",
+        "Smart contract risk in the new gauge contract 0xC58cb38c462c27BAeE0aBb9790402f2e80cfb471",
+        "CRV emissions dilution across growing number of gauges"
+      ],
+      "community_sentiment": "Strong consensus with zero opposition — community views this as a routine, uncontroversial gauge addition with no significant dissent."
+    },
+    "0x380fcee3d85591374a2e26835daf5d3f9a9454ace9429dcc5ee4bfc9c54b4b77": {
+      "rationale": "This proposal adds CRV and YB as reward tokens to all PegKeeper pools on Convex, expanding yield opportunities for LPs. The vote passed overwhelmingly with 99.55% in favor (6.69M CVX yes vs 30K no), well exceeding the 6.77M quorum threshold. This is a routine rewards configuration change aligned with Convex's role as a Curve ecosystem booster.",
+      "recommendation": "FOR",
+      "confidence": 90,
+      "impact": "Bullish",
+      "impact_reason": "Adding CRV and YB rewards to PegKeeper pools increases LP incentives, likely attracting more liquidity and improving peg stability for crvUSD-related pools.",
+      "risks": [
+        "YB token reward sustainability depends on protocol treasury depth",
+        "Additional reward tokens increase smart contract complexity and potential attack surface in reward distribution contracts"
+      ],
+      "community_sentiment": "Strong community consensus — near-unanimous approval with >99.5% yes votes indicates broad alignment; minimal opposition suggests no significant controversy around this rewards expansion."
+    },
+    "0xcece2d819d01dbacc30a656f77ae073a2458a5a45b6d616db689de95f03e212f": {
+      "rationale": "This proposal introduces a Redemption Guard mechanism for Resupply on Convex Finance, designed to prevent value leakage through unfavorable redemptions or arbitrage that drains protocol value. The measure passed overwhelmingly with 9.24M CVX in favor and zero opposition, well exceeding the 6.75M CVX quorum. Redemption guards are a standard protective mechanism that aligns incentives and preserves long-term value for CVX holders.",
+      "recommendation": "FOR",
+      "confidence": 88,
+      "impact": "Bullish",
+      "impact_reason": "Reducing value leakage strengthens the Resupply system's economic sustainability and protects CVX holder value over time",
+      "risks": [
+        "Redemption guard parameters may be too restrictive, reducing protocol flexibility or user exit options",
+        "Implementation complexity could introduce smart contract risk if the guard logic has edge cases"
+      ],
+      "community_sentiment": "Near-unanimous community support with zero dissent signals strong alignment among CVX holders that protecting against value leakage is a priority for the Resupply integration."
+    },
+    "0x3a082a8dd6cf2e17ae799e7d1d800d2c6d9c3155eee90340201aeca691184024": {
+      "rationale": "This is a routine weekly gauge weight vote for FXN (f(x) Protocol) liquidity incentives on Convex. The vote is dominated by FXN+cvxFXN (10.2M votes, ~24%), ETH+FXN (5.2M, ~12%), fxSAVE+scrvUSD (5.2M, ~12%), and OUSD+fxUSD (5.4M, ~13%), indicating strong preference for native FXN liquidity and yield-bearing stablecoin pools. The cvxUSD-aCVX pool (3.9M) and USDnr+fxUSD (4.7M) also received significant allocations.",
+      "recommendation": "ABSTAIN",
+      "confidence": 70,
+      "impact": "Neutral",
+      "impact_reason": "Routine weekly gauge reallocation with no structural changes; incentive flow favors FXN native liquidity over fxUSD pegged stablecoin pairs, which is typical for early-stage protocol bootstrapping",
+      "risks": [
+        "Heavy concentration in FXN+cvxFXN may create sell pressure if rewards are farmed and dumped",
+        "Low votes for fxUSD stability pools (fxUSD-wstETH, fxUSD-sfrxETH near zero) could weaken fxUSD peg support",
+        "Vote capture by large cvxFXN holders may not reflect broader community preference"
+      ],
+      "community_sentiment": "Community appears aligned on prioritizing FXN token liquidity bootstrapping over stablecoin pair depth, with coordinated voting blocs (cvxFXN, sdFXN holders) heavily influencing the outcome with minimal controversy expected."
+    },
+    "0x6d68211081d26f0dbc3bf880565eaf13053d8dd05007c28882ab8e4e57e52e5a": {
+      "rationale": "This is a routine weekly Convex gauge weight vote directing CRV/CVX emissions across Curve and Frax pools. The vote is already closed with ~45.4M total votes cast. Notably, pmUSD pools (pmUSD+crvUSD and pmUSD+frxUSD) dominate with ~30% of total votes combined (~13.8M), suggesting heavy bribe-driven coordination toward a single protocol's liquidity.",
+      "recommendation": "FOR",
+      "confidence": 85,
+      "impact": "Neutral",
+      "impact_reason": "Routine weekly emission distribution with no protocol-level changes; gauge weights shift liquidity incentives incrementally across established pools",
+      "risks": [
+        "pmUSD pools captured ~30% of votes — concentrated emissions to a single protocol increases systemic dependency on that protocol's health",
+        "FRAX+USDe receiving ~8.8% of votes reflects continued Frax ecosystem coordination which may crowd out organic liquidity in legacy stable pools"
+      ],
+      "community_sentiment": "Community likely views this as standard weekly gauge voting with accepted bribe-driven outcomes; the pmUSD dominance may attract attention from CRV holders concerned about emission concentration, but no significant controversy expected for a closed routine vote."
+    },
+    "0x20dd72c06f137e6cecddc24eb66f7363198e2506654e570b2000659d55ee782c": {
+      "rationale": "This proposal kills CRV gauge emissions for two lvlUSD-related Curve pools (lvlUSD/USDC and slvlUSD/lvlUSD) via on-chain gauge kill calls. The overwhelming vote (99.57% yes, quorum met at 7.04M CVX vs 6.74M required) reflects strong community consensus that these pools no longer merit Curve emission incentives. Removing underperforming or low-utility gauges is standard Curve/Convex governance hygiene that redirects voting power toward higher-value pools.",
+      "recommendation": "FOR",
+      "confidence": 90,
+      "impact": "Neutral",
+      "impact_reason": "Killing minor stablecoin gauges has negligible systemic effect on Convex or Curve; marginally positive as it reduces gauge bloat and refocuses veCRV/CVX allocation efficiency",
+      "risks": [
+        "lvlUSD liquidity may drop sharply without CRV incentives, potentially affecting its peg stability",
+        "Protocol behind lvlUSD (Level Finance or similar) loses a key liquidity bootstrapping mechanism on Curve"
+      ],
+      "community_sentiment": "Near-unanimous support (99.6% yes) signals the community views lvlUSD pools as low-priority or expired incentive programs with no meaningful opposition."
+    },
+    "0x36fbf950854d6dbfa2d8ca1b1085393c7aeedac2dc25d9464013efa08f19e507": {
+      "rationale": "This proposal adds a Curve gauge for the OUSD/pmUSD pool, enabling CVX/CRV emissions. The vote passed overwhelmingly with 10.6M CVX in favor and zero opposition, well above the 6.74M quorum. Both OUSD (Origin Dollar) and pmUSD are stablecoins, making this a low-risk liquidity incentive addition.",
+      "recommendation": "FOR",
+      "confidence": 88,
+      "impact": "Neutral",
+      "impact_reason": "Stablecoin/stablecoin gauge additions have minimal systemic impact but provide incremental liquidity growth for niche assets",
+      "risks": [
+        "OUSD and pmUSD carry smart contract and depeg risk as non-canonical stablecoins",
+        "Low initial weight (0) means gauge may attract minimal emissions unless actively voted"
+      ],
+      "community_sentiment": "Strong community consensus — unanimous approval with no dissent suggests this was uncontroversial and likely supported by Origin Protocol and pmUSD stakeholders coordinating CVX votes."
+    },
+    "0xacf047428df17751d71d5e64ffc0ca1d9026a69870377f2bd96ce4604637fdbe": {
+      "rationale": "This proposal adds a gauge for the xpUSD/sUSDS pool on Ethereum mainnet to the Curve Gauge Controller. The vote passed overwhelmingly with 10.6M CVX voting yes and zero opposition, well above the 6.73M quorum threshold. This is a routine gauge addition enabling CRV emissions to a new stablecoin pool.",
+      "recommendation": "FOR",
+      "confidence": 92,
+      "impact": "Neutral",
+      "impact_reason": "Expands Curve ecosystem with a new stablecoin pool, attracting liquidity and fees; standard gauge additions are net positive for protocol TVL",
+      "risks": [
+        "xpUSD is a newer/less established stablecoin — depeg risk could harm pool liquidity",
+        "Low initial weight means minimal immediate CRV emission impact, reducing short-term incentive effectiveness"
+      ],
+      "community_sentiment": "Strong consensus with unanimous yes votes; community views this as a routine, uncontroversial gauge addition with no visible opposition."
+    }
+  },
+  "curve_proposals": [
+    {
+      "id": "curve-ownership-1361",
+      "title": "Add a gauge for the following pool: iREET/pmUSD on Mainnet (RAAC)",
+      "state": "active",
+      "created": 1773346331,
+      "end": 1773951131,
+      "scores_total": 416.7834689316653,
+      "scores": [
+        416.7834689316653,
+        0.0
+      ],
+      "choices": [
+        "For",
+        "Against"
+      ],
+      "space": {
+        "id": "curve-dao",
+        "name": "Curve DAO"
+      },
+      "link": "https://curve.finance/dao/ethereum/proposals/ownership/1361",
+      "_voteType": "ownership",
+      "_voteCount": 7,
+      "_executed": false
+    },
+    {
+      "id": "curve-ownership-1360",
+      "title": "Add a gauge for the following pool: tGBP-frxUSD on Polygon",
+      "state": "active",
+      "created": 1773266015,
+      "end": 1773870815,
+      "scores_total": 372.63167356457274,
+      "scores": [
+        372.63167356457274,
+        0.0
+      ],
+      "choices": [
+        "For",
+        "Against"
+      ],
+      "space": {
+        "id": "curve-dao",
+        "name": "Curve DAO"
+      },
+      "link": "https://curve.finance/dao/ethereum/proposals/ownership/1360",
+      "_voteType": "ownership",
+      "_voteCount": 5,
+      "_executed": false
+    },
+    {
+      "id": "curve-ownership-1359",
+      "title": "Set rate shift to 30% on sDOLA-long2 monetary policy to effectively deprecate the market.",
+      "state": "active",
+      "created": 1773012815,
+      "end": 1773617615,
+      "scores_total": 538645042.4688916,
+      "scores": [
+        538645042.4688916,
+        0.0
+      ],
+      "choices": [
+        "For",
+        "Against"
+      ],
+      "space": {
+        "id": "curve-dao",
+        "name": "Curve DAO"
+      },
+      "link": "https://curve.finance/dao/ethereum/proposals/ownership/1359",
+      "_voteType": "ownership",
+      "_voteCount": 9,
+      "_executed": false
+    },
+    {
+      "id": "curve-ownership-1358",
+      "title": "Onboard GHO Pegkeeper with a 3m debt ceiling. Other relevant actions for PK onboarding, including add PK to monetary policies, and add to aggregated price of crvUSD. https://gov.curve.finance/t/crvusd-gho-pegkeeper-review/11003",
+      "state": "closed",
+      "created": 1772753627,
+      "end": 1773358427,
+      "scores_total": 418916090.6332483,
+      "scores": [
+        418916090.6332483,
+        0.0
+      ],
+      "choices": [
+        "For",
+        "Against"
+      ],
+      "space": {
+        "id": "curve-dao",
+        "name": "Curve DAO"
+      },
+      "link": "https://curve.finance/dao/ethereum/proposals/ownership/1358",
+      "_voteType": "ownership",
+      "_voteCount": 8,
+      "_executed": true
+    },
+    {
+      "id": "curve-ownership-1357",
+      "title": "Add a gauge for the following FXswap (twocrypto-NG) pool: KRWQ/frxUSD",
+      "state": "closed",
+      "created": 1772716139,
+      "end": 1773320939,
+      "scores_total": 514559498.62745327,
+      "scores": [
+        514559498.62745327,
+        0.0
+      ],
+      "choices": [
+        "For",
+        "Against"
+      ],
+      "space": {
+        "id": "curve-dao",
+        "name": "Curve DAO"
+      },
+      "link": "https://curve.finance/dao/ethereum/proposals/ownership/1357",
+      "_voteType": "ownership",
+      "_voteCount": 8,
+      "_executed": true
+    },
+    {
+      "id": "curve-ownership-1356",
+      "title": "Add a gauge for the following pool: frxUSD/BRZ Pool on Polygon",
+      "state": "closed",
+      "created": 1772653403,
+      "end": 1773258203,
+      "scores_total": 451687014.9233443,
+      "scores": [
+        451687014.9233443,
+        0.0
+      ],
+      "choices": [
+        "For",
+        "Against"
+      ],
+      "space": {
+        "id": "curve-dao",
+        "name": "Curve DAO"
+      },
+      "link": "https://curve.finance/dao/ethereum/proposals/ownership/1356",
+      "_voteType": "ownership",
+      "_voteCount": 10,
+      "_executed": true
+    },
+    {
+      "id": "curve-ownership-1355",
+      "title": "[crvUSD] Increase crvUSD Flashloan cap 3M->30M.",
+      "state": "closed",
+      "created": 1772129927,
+      "end": 1772734727,
+      "scores_total": 539894512.7294686,
+      "scores": [
+        539894512.419863,
+        0.3096056439177637
+      ],
+      "choices": [
+        "For",
+        "Against"
+      ],
+      "space": {
+        "id": "curve-dao",
+        "name": "Curve DAO"
+      },
+      "link": "https://curve.finance/dao/ethereum/proposals/ownership/1355",
+      "_voteType": "ownership",
+      "_voteCount": 24,
+      "_executed": true
+    },
+    {
+      "id": "curve-ownership-1354",
+      "title": "Add gauges for the following stableswap-NG pools on ETH mainnet: USG/USDC and USG/frxUSD",
+      "state": "closed",
+      "created": 1771863599,
+      "end": 1772468399,
+      "scores_total": 500978401.92622817,
+      "scores": [
+        500978401.92622817,
+        0.0
+      ],
+      "choices": [
+        "For",
+        "Against"
+      ],
+      "space": {
+        "id": "curve-dao",
+        "name": "Curve DAO"
+      },
+      "link": "https://curve.finance/dao/ethereum/proposals/ownership/1354",
+      "_voteType": "ownership",
+      "_voteCount": 9,
+      "_executed": true
+    },
+    {
+      "id": "curve-ownership-1353",
+      "title": "Add rewards tokens CRV and YB to all PegKeeper pools.",
+      "state": "closed",
+      "created": 1771585919,
+      "end": 1772190719,
+      "scores_total": 438854725.22206676,
+      "scores": [
+        438854725.22206676,
+        0.0
+      ],
+      "choices": [
+        "For",
+        "Against"
+      ],
+      "space": {
+        "id": "curve-dao",
+        "name": "Curve DAO"
+      },
+      "link": "https://curve.finance/dao/ethereum/proposals/ownership/1353",
+      "_voteType": "ownership",
+      "_voteCount": 14,
+      "_executed": true
+    },
+    {
+      "id": "curve-ownership-1352",
+      "title": "Add a gauge for the following pool: OGN/OETH",
+      "state": "closed",
+      "created": 1771346843,
+      "end": 1771951643,
+      "scores_total": 443501264.2925143,
+      "scores": [
+        443501264.2925143,
+        0.0
+      ],
+      "choices": [
+        "For",
+        "Against"
+      ],
+      "space": {
+        "id": "curve-dao",
+        "name": "Curve DAO"
+      },
+      "link": "https://curve.finance/dao/ethereum/proposals/ownership/1352",
+      "_voteType": "ownership",
+      "_voteCount": 11,
+      "_executed": true
+    }
+  ]
+}

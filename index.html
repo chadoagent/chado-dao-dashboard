@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<title>DAO Decision Support — Chado Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --bg: #0a0a0a;
+  --surface: #111;
+  --border: #1a1a1a;
+  --text: #ccc;
+  --dim: #555;
+  --accent: #00ff41;
+  --red: #ff3344;
+  --yellow: #ffaa00;
+  --mono: 'Roboto Mono', monospace;
+}
+body { background:var(--bg); color:var(--text); font-family:var(--mono); font-size:13px; line-height:1.6; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+
+.wrap { max-width:900px; margin:0 auto; padding:24px 16px; }
+
+/* Header */
+.header { margin-bottom:32px; border-bottom:1px solid var(--border); padding-bottom:16px; }
+.header h1 { font-size:16px; font-weight:700; letter-spacing:3px; color:#fff; }
+.header p { font-size:11px; color:var(--dim); margin-top:4px; letter-spacing:1px; }
+
+/* Source pills */
+.sources { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px; }
+.source-pill { font-size:10px; padding:3px 8px; border:1px solid var(--border); color:var(--dim); letter-spacing:1px; cursor:pointer; transition: border-color 0.15s, color 0.15s; }
+.source-pill.active { border-color:var(--accent); color:var(--accent); }
+
+/* Proposal list */
+.proposals { display:flex; flex-direction:column; gap:1px; }
+
+/* Single proposal row */
+.prop { background:var(--surface); cursor:pointer; transition:background 0.15s; }
+.prop:hover { background:#161616; }
+.prop-row { display:grid; grid-template-columns: 110px 1fr 70px 50px 60px; align-items:center; padding:12px 16px; gap:12px; }
+@media(max-width:600px) {
+  .prop-row { grid-template-columns: 40px 1fr 50px 50px; gap:8px; padding:10px 12px; }
+  .prop-row .conf { display:none; }
+  .proto-name { display:none; }
+}
+
+/* Protocol column */
+.proto-col { display:flex; flex-direction:column; align-items:center; gap:4px; }
+.proto-logo { width:20px; height:20px; border-radius:50%; }
+.proto-name { font-size:11px; font-weight:700; color:#e0e0e0; letter-spacing:1px; text-transform:uppercase; }
+
+/* Voting system inline badge */
+.voting-sys { font-size:9px; font-weight:700; letter-spacing:1px; padding:1px 5px; text-transform:uppercase; border-radius:2px; vertical-align:middle; }
+.badge-aragon { background:#1a1a2e; color:#7b68ee; border:1px solid #333; }
+.badge-snapshot { background:#1a2e1a; color:#f3a712; border:1px solid #333; }
+.badge-tally { background:#2e1a1a; color:#64b5f6; border:1px solid #333; }
+
+/* Title & meta */
+.prop-info { min-width:0; }
+.prop-title { font-size:12px; color:#e0e0e0; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.prop-meta { font-size:10px; color:var(--dim); margin-top:2px; }
+.prop-meta .status { margin-left:6px; }
+.status-active { color:var(--accent); }
+.status-closed { color:var(--dim); }
+.status-pending { color:var(--yellow); }
+
+/* Verdict */
+.verdict { font-size:13px; font-weight:700; text-align:right; }
+.verdict-for { color:var(--accent); }
+.verdict-against { color:var(--red); }
+.verdict-abstain { color:var(--yellow); }
+.verdict-na { color:var(--dim); }
+
+/* Confidence */
+.conf { font-size:19px; font-weight:700; text-align:right; }
+.conf-for { color:var(--accent); }
+.conf-against { color:var(--red); }
+.conf-abstain { color:var(--yellow); }
+.conf-na { color:var(--dim); }
+
+/* Price Impact */
+.impact { font-size:10px; font-weight:700; text-align:center; letter-spacing:1px; text-transform:uppercase; padding:2px 6px; }
+.impact-bullish { color:var(--accent); }
+.impact-bearish { color:var(--red); }
+.impact-neutral { color:var(--yellow); }
+.impact-na { color:var(--dim); }
+
+/* Column header */
+.col-headers { display:grid; grid-template-columns: 110px 1fr 70px 50px 60px; padding:4px 16px; gap:12px; font-size:9px; color:var(--dim); letter-spacing:2px; text-transform:uppercase; border-bottom:1px solid var(--border); margin-bottom:1px; }
+.col-headers span:nth-child(3), .col-headers span:nth-child(4) { text-align:right; }
+.col-headers span:nth-child(5) { text-align:center; }
+@media(max-width:600px) {
+  .col-headers { grid-template-columns: 40px 1fr 50px 50px; gap:8px; padding:4px 12px; }
+  .col-headers .col-conf { display:none; }
+}
+
+/* Expanded details */
+.prop-details { display:none; padding:0 16px 16px; border-top:1px solid var(--border); }
+.prop.open .prop-details { display:block; }
+.prop.open { background:#131313; }
+
+.detail-section { margin-top:12px; }
+.detail-section h4 { font-size:10px; color:var(--dim); letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+.rationale { font-size:12px; color:#bbb; line-height:1.7; }
+
+/* Risks */
+.risks { list-style:none; }
+.risks li { font-size:11px; color:#999; padding:2px 0; }
+.risks li::before { content:'▸ '; color:var(--red); }
+
+/* Vote bar */
+.vote-bar-wrap { display:flex; align-items:center; gap:8px; margin-top:4px; }
+.vote-bar { flex:1; height:6px; background:#1a1a1a; border-radius:3px; overflow:hidden; display:flex; }
+.vote-for { background:var(--accent); height:100%; }
+.vote-against { background:var(--red); height:100%; }
+
+.vote-labels { display:flex; justify-content:space-between; font-size:10px; color:var(--dim); margin-top:4px; }
+
+/* Forum */
+.forum-link { font-size:11px; color:var(--accent); margin-top:8px; display:inline-block; }
+
+/* Loading & Error states */
+.loading-state, .error-state {
+  text-align:center; padding:48px 16px; color:var(--dim); font-size:12px; letter-spacing:1px;
+}
+.loading-state .spinner {
+  display:inline-block; width:16px; height:16px; border:2px solid var(--border);
+  border-top-color:var(--accent); border-radius:50%;
+  animation:spin 0.8s linear infinite; margin-bottom:12px;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+.error-state { color:var(--red); }
+.error-state .retry-btn {
+  display:inline-block; margin-top:12px; padding:4px 12px; border:1px solid var(--red);
+  color:var(--red); cursor:pointer; font-family:var(--mono); font-size:11px; letter-spacing:1px;
+  background:transparent; transition: background 0.15s;
+}
+.error-state .retry-btn:hover { background:rgba(255,51,68,0.1); }
+
+/* Footer */
+.footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--border); font-size:10px; color:var(--dim); text-align:center; letter-spacing:1px; }
+
+/* Mode badge */
+.mode-badge { font-size:9px; letter-spacing:2px; padding:2px 8px; border-radius:2px; margin-left:12px; vertical-align:middle; font-weight:700; }
+.mode-ai { background:#0a2e0a; color:var(--accent); border:1px solid #1a3a1a; }
+.mode-lite { background:#1a1a1a; color:var(--dim); border:1px solid #2a2a2a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <h1>CHADO DAO SWARM <span id="mode-badge" class="mode-badge mode-lite">LITE MODE</span></h1>
+    <p>AUTONOMOUS GOVERNANCE INTELLIGENCE</p>
+  </div>
+
+  <div class="sources" id="source-filters">
+    <span class="source-pill active" data-filter="all">ALL</span>
+    <span class="source-pill" data-filter="convex">CONVEX</span>
+    <span class="source-pill" data-filter="stakedao">STAKEDAO</span>
+    <span class="source-pill" data-filter="curve">CURVE</span>
+    <span class="source-pill" data-filter="uniswap">UNISWAP</span>
+  </div>
+
+  <div class="col-headers">
+    <span>Protocol</span>
+    <span>Proposal</span>
+    <span>Verdict</span>
+    <span class="col-conf">Conf.</span>
+    <span>Impact</span>
+  </div>
+
+  <div class="proposals" id="proposals">
+    <!-- Loading state shown initially -->
+    <div class="loading-state" id="loading-state">
+      <div class="spinner"></div>
+      <div>FETCHING GOVERNANCE PROPOSALS...</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Chado Studio &middot; Synthesis Hackathon 2026 &middot; A2A + ERC-8004
+  </div>
+
+</div>
+
+<script>
+// ============================================================
+// SPACE CONFIG — maps Snapshot space IDs to display info
+// ============================================================
+const SPACE_CONFIG = {
+  'cvx.eth': {
+    protocol: 'Convex',
+    logo: 'https://assets.coingecko.com/coins/images/15585/small/convex.png',
+    votingSys: 'Snapshot',
+    badgeClass: 'badge-snapshot',
+    filterKey: 'convex'
+  },
+  'stakedao.eth': {
+    protocol: 'StakeDAO',
+    logo: 'https://www.stakedao.org/favicon.ico',
+    votingSys: 'Snapshot',
+    badgeClass: 'badge-snapshot',
+    filterKey: 'stakedao'
+  },
+  'curve-dao': {
+    protocol: 'Curve',
+    logo: 'https://assets.coingecko.com/coins/images/12124/small/Curve.png',
+    votingSys: 'Aragon',
+    badgeClass: 'badge-aragon',
+    filterKey: 'curve'
+  },
+  'uniswapgovernance.eth': {
+    protocol: 'Uniswap',
+    logo: 'https://assets.coingecko.com/coins/images/12504/small/uniswap-uni.png',
+    votingSys: 'Tally',
+    badgeClass: 'badge-tally',
+    filterKey: 'uniswap'
+  }
+};
+
+// ============================================================
+// SNAPSHOT GRAPHQL FETCH
+// ============================================================
+const SNAPSHOT_API = 'https://hub.snapshot.org/graphql';
+
+// Remove curve.eth — Curve DAO uses on-chain Aragon voting, not Snapshot
+const SNAPSHOT_QUERY = `{
+  proposals(
+    where: { space_in: ["cvx.eth", "stakedao.eth", "uniswapgovernance.eth"], state: "all" }
+    orderBy: "created"
+    orderDirection: desc
+    first: 30
+  ) {
+    id
+    title
+    state
+    created
+    end
+    scores_total
+    scores
+    choices
+    space { id name }
+    link
+  }
+}`;
+
+async function fetchSnapshotProposals() {
+  const resp = await fetch(SNAPSHOT_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query: SNAPSHOT_QUERY })
+  });
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  const json = await resp.json();
+  if (json.errors) throw new Error(json.errors[0].message);
+  return json.data.proposals;
+}
+
+/**
+ * Load Curve on-chain proposals from analysis.json (embedded by generate_analysis.py).
+ * Browser can't fetch prices.curve.finance directly due to CORS.
+ */
+function getCurveProposalsFromAI() {
+  if (!AI_ANALYSIS || !AI_ANALYSIS.curve_proposals) return [];
+  return AI_ANALYSIS.curve_proposals;
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function formatDate(ts) {
+  const d = new Date(ts * 1000);
+  return d.toISOString().slice(0, 10);
+}
+
+function stateClass(state) {
+  if (state === 'active') return 'status-active';
+  if (state === 'closed') return 'status-closed';
+  if (state === 'pending') return 'status-pending';
+  return 'status-closed';
+}
+
+function stateLabel(state) {
+  if (state === 'active') return 'Active';
+  if (state === 'closed') return 'Closed';
+  if (state === 'pending') return 'Pending';
+  return state;
+}
+
+/**
+ * Classify price impact based on proposal title keywords.
+ */
+function classifyImpact(title) {
+  const t = title.toLowerCase();
+  // Bullish signals
+  if (/fee switch|revenue|buyback|burn|reduce emission|emission reduction|treasury diversif|new deployment|deploy.*on\b/i.test(t))
+    return { label: 'Bullish', cls: 'impact-bullish' };
+  // Bearish signals
+  if (/treasury spend|allocat.*from treasury|refund|incident|hack|exploit|increase emission|mint\b/i.test(t))
+    return { label: 'Bearish', cls: 'impact-bearish' };
+  // Neutral (routine)
+  if (/gauge weight|parameter|ownership dao vote|vote id|temp check|rfc|renewal|upgrade/i.test(t))
+    return { label: 'Neutral', cls: 'impact-neutral' };
+  return { label: '—', cls: 'impact-na' };
+}
+
+/**
+ * Analyze scores to determine verdict and confidence.
+ * For simple For/Against(/Abstain) proposals: straightforward.
+ * For gauge-weight votes (many choices): show top choice as verdict.
+ */
+function analyzeVotes(proposal) {
+  const { scores, scores_total, choices } = proposal;
+  if (!scores || scores.length === 0 || scores_total === 0) {
+    return { verdict: 'N/A', verdictClass: 'verdict-na', confidence: '—', confClass: 'conf-na', voteBreakdown: [] };
+  }
+
+  // Find max score index
+  let maxIdx = 0;
+  let maxScore = 0;
+  for (let i = 0; i < scores.length; i++) {
+    if (scores[i] > maxScore) { maxScore = scores[i]; maxIdx = i; }
+  }
+
+  const confidence = scores_total > 0 ? Math.round((maxScore / scores_total) * 100) : 0;
+  const topChoice = (choices && choices[maxIdx]) ? choices[maxIdx].toLowerCase() : '';
+
+  // Determine verdict
+  let verdict, verdictClass, confClass;
+
+  // Check if this is a simple For/Against type vote
+  const isSimpleVote = choices && choices.length <= 4 &&
+    choices.some(c => /^(for|yes|approve)$/i.test(c)) ;
+
+  if (isSimpleVote) {
+    const forIdx = choices.findIndex(c => /^(for|yes|approve)$/i.test(c));
+    const againstIdx = choices.findIndex(c => /^(against|no|reject|nay)$/i.test(c));
+
+    if (forIdx !== -1 && againstIdx !== -1) {
+      if (scores[forIdx] >= scores[againstIdx]) {
+        verdict = 'FOR';
+        verdictClass = 'verdict-for';
+        confClass = 'conf-for';
+      } else {
+        verdict = 'AGAINST';
+        verdictClass = 'verdict-against';
+        confClass = 'conf-against';
+      }
+    } else {
+      verdict = choices[maxIdx] ? choices[maxIdx].toUpperCase() : 'FOR';
+      verdictClass = 'verdict-for';
+      confClass = 'conf-for';
+    }
+  } else if (choices && choices.length > 6) {
+    // Gauge weight / multi-option vote — don't show pool name as verdict
+    verdict = 'GAUGE';
+    verdictClass = 'verdict-na';
+    confClass = 'conf-na';
+  } else {
+    // Small multi-choice — show winning choice
+    const winLabel = choices && choices[maxIdx] ? choices[maxIdx] : 'N/A';
+    verdict = winLabel.length > 12 ? winLabel.slice(0, 12) + '...' : winLabel;
+    verdictClass = 'verdict-for';
+    confClass = 'conf-for';
+  }
+
+  // Build vote breakdown for top choices (max 5)
+  const indexed = scores.map((s, i) => ({ score: s, choice: choices[i] || `#${i+1}`, pct: scores_total > 0 ? (s / scores_total * 100) : 0 }));
+  indexed.sort((a, b) => b.score - a.score);
+  const voteBreakdown = indexed.slice(0, 5).filter(v => v.score > 0);
+
+  return { verdict, verdictClass, confidence: confidence + '%', confClass, voteBreakdown };
+}
+
+// ============================================================
+// AI ANALYSIS DATA (loaded from analysis.json)
+// ============================================================
+let AI_ANALYSIS = null; // null = not loaded, object = loaded
+
+async function loadAIAnalysis() {
+  try {
+    const resp = await fetch('analysis.json?t=' + Date.now());
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    if (data && data.proposals && Object.keys(data.proposals).length > 0) {
+      return data;
+    }
+    return null;
+  } catch (e) {
+    console.log('AI analysis not available, using lite mode');
+    return null;
+  }
+}
+
+function getAIData(proposalId) {
+  if (!AI_ANALYSIS || !AI_ANALYSIS.proposals) return null;
+  return AI_ANALYSIS.proposals[proposalId] || null;
+}
+
+// ============================================================
+// RENDER PROPOSALS
+// ============================================================
+function renderSnapshotProposal(p) {
+  const cfg = SPACE_CONFIG[p.space.id] || {
+    protocol: p.space.name, logo: '', votingSys: 'Snapshot',
+    badgeClass: 'badge-snapshot', filterKey: p.space.id
+  };
+
+  const analysis = analyzeVotes(p);
+  const ai = getAIData(p.id);
+  const impact = ai
+    ? { label: ai.impact, cls: 'impact-' + ai.impact.toLowerCase() }
+    : classifyImpact(p.title);
+  const date = formatDate(p.created);
+  const endDate = formatDate(p.end);
+
+  // Override confidence and verdict from AI if available
+  if (ai && ai.recommendation) {
+    const rec = ai.recommendation.toUpperCase();
+    if (rec === 'FOR') { analysis.verdict = 'FOR'; analysis.verdictClass = 'verdict-for'; analysis.confClass = 'conf-for'; }
+    else if (rec === 'AGAINST') { analysis.verdict = 'AGAINST'; analysis.verdictClass = 'verdict-against'; analysis.confClass = 'conf-against'; }
+    else { analysis.verdict = 'ABSTAIN'; analysis.verdictClass = 'verdict-abstain'; analysis.confClass = 'conf-abstain'; }
+    analysis.confidence = ai.confidence + '%';
+  }
+
+  // Build vote bars HTML
+  let voteBarsHTML = '';
+  if (analysis.voteBreakdown.length > 0) {
+    if (analysis.voteBreakdown.length <= 2) {
+      // Simple for/against bar
+      const forPct = analysis.voteBreakdown[0] ? analysis.voteBreakdown[0].pct.toFixed(1) : 0;
+      const againstPct = analysis.voteBreakdown[1] ? analysis.voteBreakdown[1].pct.toFixed(1) : 0;
+      const forLabel = analysis.voteBreakdown[0] ? analysis.voteBreakdown[0].choice : 'For';
+      const againstLabel = analysis.voteBreakdown[1] ? analysis.voteBreakdown[1].choice : 'Against';
+      voteBarsHTML = `
+        <div class="vote-bar"><div class="vote-for" style="width:${forPct}%"></div><div class="vote-against" style="width:${againstPct}%"></div></div>
+        <div class="vote-labels"><span>${forLabel}: ${forPct}%</span><span>${againstLabel}: ${againstPct}%</span></div>`;
+    } else {
+      // Multi-choice — list top choices
+      voteBarsHTML = analysis.voteBreakdown.map(v =>
+        `<div style="display:flex;justify-content:space-between;font-size:10px;color:var(--dim);padding:1px 0;">
+          <span style="color:#bbb;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70%;">${escapeHtml(v.choice)}</span>
+          <span>${v.pct.toFixed(1)}%</span>
+        </div>`
+      ).join('');
+      if (analysis.voteBreakdown.length < (p.choices || []).length) {
+        voteBarsHTML += `<div style="font-size:9px;color:var(--dim);margin-top:4px;">+ ${p.choices.length - analysis.voteBreakdown.length} more choices</div>`;
+      }
+    }
+  }
+
+  const totalVotes = p.scores_total > 1000000
+    ? (p.scores_total / 1000000).toFixed(1) + 'M'
+    : p.scores_total > 1000
+      ? (p.scores_total / 1000).toFixed(1) + 'K'
+      : p.scores_total.toFixed(0);
+
+  return `
+    <div class="prop" data-protocol="${cfg.filterKey}" data-source="snapshot" onclick="this.classList.toggle('open')">
+      <div class="prop-row">
+        <div class="proto-col">
+          <img class="proto-logo" src="${cfg.logo}" alt="${cfg.protocol}" onerror="this.style.display='none'">
+          <span class="proto-name">${cfg.protocol}</span>
+        </div>
+        <div class="prop-info">
+          <div class="prop-title">${escapeHtml(p.title)}</div>
+          <div class="prop-meta">
+            <span class="voting-sys ${cfg.badgeClass}">${cfg.votingSys}</span>
+            <span class="status ${stateClass(p.state)}">● ${stateLabel(p.state)}</span> · ${date}
+          </div>
+        </div>
+        <div class="verdict ${analysis.verdictClass}">${escapeHtml(analysis.verdict)}</div>
+        <div class="conf ${analysis.confClass}">${analysis.confidence}</div>
+        <div class="impact ${impact.cls}">${impact.label}</div>
+      </div>
+      <div class="prop-details">
+        <div class="detail-section">
+          <h4>Vote Distribution</h4>
+          <div style="font-size:10px;color:var(--dim);margin-bottom:4px;">Total votes: ${totalVotes}</div>
+          ${voteBarsHTML}
+        </div>
+        <div class="detail-section">
+          <h4>Proposal Info</h4>
+          <p class="rationale">
+            Space: ${escapeHtml(p.space.name)} &middot;
+            Created: ${date} &middot;
+            Ends: ${endDate} &middot;
+            State: ${stateLabel(p.state)}
+          </p>
+          ${p.link ? `<a class="forum-link" href="${escapeHtml(p.link)}" target="_blank" rel="noopener">→ View on Snapshot</a>` : ''}
+        </div>
+        <div class="detail-section">
+          <h4>AI Analysis</h4>
+          ${ai
+            ? `<p class="rationale">${escapeHtml(ai.rationale)}</p>
+               ${ai.impact_reason ? `<p class="rationale" style="margin-top:6px;color:var(--dim);">Impact: ${escapeHtml(ai.impact)} — ${escapeHtml(ai.impact_reason)}</p>` : ''}
+               ${ai.risks && ai.risks.length > 0 ? `
+               <h4 style="margin-top:10px;">Risks</h4>
+               <ul class="risks">${ai.risks.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ul>` : ''}`
+            : `<p class="rationale" style="color:var(--dim);font-style:italic;">AI rationale: Run generate_analysis.py to enable AI mode</p>`
+          }
+        </div>
+        <div class="detail-section">
+          <h4>Community Sentiment</h4>
+          <p class="rationale" style="color:var(--dim);font-style:italic;">${ai ? escapeHtml(ai.community_sentiment) : 'Analysis pending'}</p>
+        </div>
+      </div>
+    </div>`;
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+
+// ============================================================
+// MAIN INIT
+// ============================================================
+async function init() {
+  const container = document.getElementById('proposals');
+  const loading = document.getElementById('loading-state');
+  const badge = document.getElementById('mode-badge');
+
+  try {
+    // Load AI analysis and Snapshot proposals in parallel
+    // Curve on-chain proposals are embedded in analysis.json (avoids CORS)
+    const [aiData, snapshotProposals] = await Promise.all([
+      loadAIAnalysis(),
+      fetchSnapshotProposals()
+    ]);
+
+    AI_ANALYSIS = aiData;
+    const curveProposals = getCurveProposalsFromAI();
+
+    // Update mode badge
+    if (AI_ANALYSIS) {
+      badge.textContent = 'AI MODE';
+      badge.className = 'mode-badge mode-ai';
+    }
+
+    // Merge and sort by created date (newest first)
+    const proposals = [...snapshotProposals, ...curveProposals];
+    proposals.sort((a, b) => (b.created || 0) - (a.created || 0));
+
+    // Remove loading state
+    loading.remove();
+
+    // Render all proposals
+    let html = '';
+    proposals.forEach(p => {
+      html += renderSnapshotProposal(p);
+    });
+
+    container.innerHTML = html;
+
+  } catch (err) {
+    console.error('Snapshot fetch error:', err);
+    loading.remove();
+    container.innerHTML = `
+      <div class="error-state">
+        <div>FAILED TO LOAD SNAPSHOT PROPOSALS</div>
+        <div style="font-size:10px;margin-top:4px;color:var(--dim);">${escapeHtml(err.message)}</div>
+        <button class="retry-btn" onclick="location.reload()">RETRY</button>
+      </div>`;
+  }
+
+  // Initialize filter
+  initFilters();
+}
+
+// ============================================================
+// PROTOCOL FILTER
+// ============================================================
+function initFilters() {
+  document.querySelectorAll('.source-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.source-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const filter = pill.dataset.filter;
+      document.querySelectorAll('.prop').forEach(prop => {
+        if (filter === 'all') { prop.style.display = ''; return; }
+        const proto = prop.dataset.protocol;
+        prop.style.display = proto === filter ? '' : 'none';
+      });
+    });
+  });
+}
+
+// Start on page load
+init();
+</script>
+</body>
+</html>
